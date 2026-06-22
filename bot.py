@@ -4,6 +4,7 @@ import requests
 from bs4 import BeautifulSoup
 import os
 import json
+from flask import Flask
 
 # 🔐 TOKEN Railway
 TOKEN = os.getenv("DISCORD_TOKEN")
@@ -23,6 +24,14 @@ bot = commands.Bot(command_prefix="!", intents=intents)
 
 # 💾 fichier anti doublons
 DATA_FILE = "data.json"
+
+app = Flask(__name__)
+
+@app.route("/")
+def home():
+    return "Bot is alive"
+
+app.run(host="0.0.0.0", port=10000)
 
 
 # ----------------------------
