@@ -5,6 +5,31 @@ import discord
 from bs4 import BeautifulSoup
 from discord.ext import commands, tasks
 import requests
+from flask import Flask
+from threading import Thread
+
+# --- MINI SERVEUR FLASK POUR OUVRIR UN PORT SUR RENDER ---
+app = Flask('')
+
+@app.route('/')
+def home():
+    return "Le bot WoWs est bien en ligne !"
+
+def run():
+    # Render fournit automatiquement un port via os.environ.get("PORT")
+    port = int(os.environ.get("PORT", 8080))
+    app.run(host='0.0.0.0', port=port)
+
+def keep_alive():
+    t = Thread(target=run)
+    t.start()
+# ---------------------------------------------------------
+
+if __name__ == "__main__":
+    # 1. Lance le serveur web en arrière-plan (ouvre le port pour Render)
+    keep_alive()
+    # 2. Lance le bot Discord
+    bot.run(TOKEN)
 
 # 🔐 TOKEN Railway
 TOKEN = os.getenv("DISCORD_TOKEN")
