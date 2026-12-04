@@ -222,7 +222,7 @@ async def on_ready():
         check_codes.start()
 
 
-@tasks.loop(hours=1)
+@tasks.loop(minutes=10)
 async def check_codes():
     channel = bot.get_channel(CHANNEL_ID)
     if not channel:
