@@ -239,4 +239,5 @@ async def check_codes():
 
 
 if __name__ == "__main__":
+    keep_alive()
     bot.run(TOKEN)
