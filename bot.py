@@ -24,13 +24,6 @@ def keep_alive():
     t = Thread(target=run)
     t.start()
 # ---------------------------------------------------------
-
-if __name__ == "__main__":
-    # 1. Lance le serveur web en arrière-plan (ouvre le port pour Render)
-    keep_alive()
-    # 2. Lance le bot Discord
-    bot.run(TOKEN)
-
 # 🔐 TOKEN Railway
 TOKEN = os.getenv("DISCORD_TOKEN")
 
